@@ -7,12 +7,12 @@
   <meta name="description" content="Koyo Motoe — master's student at Meiji University researching speed-based models of interaction in screen and VR interfaces.">
   <title>Koyo Motoe | Research & Portfolio</title>
   <style>
-    :root{--ink:#17191b;--muted:#596065;--line:#d8dbdc;--paper:#fff}
+    :root{--ink:#17191b;--muted:#596065;--line:#d8dbdc;--paper:#fff;--link:#234f78;--award:#9e3039}
     *{box-sizing:border-box}
     html{scroll-behavior:smooth}
     body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,"Helvetica Neue","Noto Sans JP",sans-serif;line-height:1.65}
-    a{color:inherit;text-underline-offset:4px}
-    a:hover{color:#4c6269}
+    a{color:var(--link);text-underline-offset:4px}
+    a:hover{text-decoration:underline}
     button{font:inherit}
     .wrap{width:min(1120px,calc(100% - 64px));margin:auto}
     .top{border-bottom:1px solid var(--line)}
@@ -32,8 +32,7 @@
     .sublead[data-lang="ja"] .affiliation-line{white-space:normal}
     .hero-links{display:flex;flex-wrap:wrap;gap:12px 30px}
     .pill{border:0;border-radius:0;padding:0;background:none;font-size:.88rem;font-weight:700;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
-    .pill.primary{background:none;color:var(--ink)}
-    .pill:hover,.pill.primary:hover{background:none;color:#4c6269}
+    .pill:hover{text-decoration-thickness:2px}
     section.content{border-top:1px solid var(--line);padding:46px 0 54px}
     .section-head{margin-bottom:22px}
     .section-head h2,.contact h2{font-size:clamp(1.8rem,3vw,2.5rem);font-weight:700;line-height:1.15;letter-spacing:-.045em;margin:0}
@@ -55,6 +54,7 @@
     .entry{display:grid;grid-template-columns:205px 1fr;gap:30px;padding:23px 0;border-bottom:1px solid var(--line)}
     .entry time{font-size:.82rem;color:var(--muted)}
     .entry h3{font-size:1rem;line-height:1.5;margin:0 0 4px}
+    .award-name{color:var(--award)}
     .entry p{font-size:.83rem;color:var(--muted);margin:0}
     .contact{border-top:1px solid var(--line);padding:46px 0 54px}
     .contact h2{margin-bottom:22px}
@@ -105,7 +105,7 @@
           <div class="entry">
             <time datetime="2026-11"><span data-lang="en">Nov 2026</span><span data-lang="ja">2026年11月</span></time>
             <div>
-              <h3>ACM ISS 2026 Best Paper Honorable Mention</h3>
+              <h3>ACM ISS 2026 <span class="award-name">Best Paper Honorable Mention</span></h3>
               <p data-lang="en">Modeling Steering Times of Oblique 3D Paths (Top 5% of all submissions to PACMHCI ISS 2026)</p><p data-lang="ja">Modeling Steering Times of Oblique 3D Paths に対して（PACMHCI ISS 2026の全投稿の上位5%）</p>
               <p><a href="https://www.miyashita.com/news/iss2026" data-lang="en">Award Announcement ↗</a><a href="https://www.miyashita.com/news/iss2026" data-lang="ja">受賞報告 ↗</a></p>
             </div>
@@ -131,7 +131,7 @@
       <li class="paper"><div class="paper-meta"><strong data-lang="en">Published</strong><strong data-lang="ja">出版済み</strong><cite>Proceedings of the Extended Abstracts of the 2026 CHI Conference on Human Factors in Computing Systems (CHI EA ’26)</cite><br>Article 204, pp. 1–6, 2026</div><div><h3>Deriving Steering Time Models for Paths with Corners of Varying Curvature Based on <span class="phrase">Preview-Based Velocity Control</span></h3><p><span class="author"><strong>Koyo Motoe</strong>,</span> <span class="author">Nobuhito Kasahara,</span> <span class="author">Shota Yamanaka,</span> <span class="author">Wolfgang Stuerzlinger,</span> <span class="author">Homei Miyashita</span></p><p><span data-lang="en">Poster Presentation · CHI 2026</span><span data-lang="ja">ポスター発表 · CHI 2026</span><br><span data-lang="en">Presenter: Koyo Motoe</span><span data-lang="ja">発表者：元永航陽</span><br><span data-lang="en">Poster Acceptance Rate: 38.2% (792/2,068)</span><span data-lang="ja">ポスター採択率：38.2%（792/2,068件）</span></p><div class="paper-links"><a href="https://doi.org/10.1145/3772363.3798500" target="_blank" rel="noopener noreferrer"><span data-lang="en">Paper ↗</span><span data-lang="ja">論文ページ ↗</span></a><a href="https://www.miyashita.com/researches/lwlUV0kUMNrhtz96B66tc" target="_blank" rel="noopener noreferrer"><span data-lang="en">Miyashita Lab research page ↗</span><span data-lang="ja">宮下研究室の研究紹介 ↗</span></a><a href="https://www.miyashita.com/news/chi2026"><span data-lang="en">Conference Report ↗</span><span data-lang="ja">参加報告 ↗</span></a></div></div></li>
       <li class="paper"><div class="paper-meta"><strong data-lang="en">Published</strong><strong data-lang="ja">出版済み</strong><span data-lang="en">2025 · Domestic conference presentation · IPSJ SIG Technical Report (HCI)</span><span data-lang="ja">2025 · 国内学会発表 · 研究報告ヒューマンコンピュータインタラクション（HCI）</span><br>Vol. 2025-HCI-212, No. 5, pp. 1–8</div><div><h3 data-lang="en">Modeling Steering Times When Users Are Not Directly in Front of a Window</h3><p class="original-title" data-lang="en">English translation of the Japanese title<br><span lang="ja"><span class="phrase">ウィンドウ正面に</span><span class="phrase">ユーザがいない場合の</span><span class="phrase">ステアリング時間の</span><span class="phrase">モデル化</span></span></p><h3 data-lang="ja" lang="ja"><span class="phrase">ウィンドウ正面に</span><span class="phrase">ユーザがいない場合の</span><span class="phrase">ステアリング時間の</span><span class="phrase">モデル化</span></h3><p data-lang="en"><span class="author"><strong>Koyo Motoe</strong>,</span> <span class="author">Taiyu Homma,</span> <span class="author">Nobuhito Kasahara,</span> <span class="author">Shota Yamanaka,</span> <span class="author">Homei Miyashita</span></p><p data-lang="ja" lang="ja"><span class="author"><strong>元永航陽</strong>、</span><span class="author">本間大一優、</span><span class="author">笠原暢仁、</span><span class="author">山中祥太、</span><span class="author">宮下芳明</span></p><p><span data-lang="en">Presenter: Koyo Motoe</span><span data-lang="ja">発表者：元永航陽</span></p><div class="paper-links"><a href="https://ipsj.ixsq.nii.ac.jp/records/2000619" target="_blank" rel="noopener noreferrer"><span data-lang="en">Paper ↗</span><span data-lang="ja">論文ページ ↗</span></a><a href="https://www.miyashita.com/researches/7huuUShcoB47moQc42Brbp" target="_blank" rel="noopener noreferrer"><span data-lang="en">Miyashita Lab research page ↗</span><span data-lang="ja">宮下研究室の研究紹介 ↗</span></a></div></div></li>
     </ol></div></section>
-    <section class="content" id="experience"><div class="wrap"><div class="section-head"><h2 data-lang="en">Experience</h2><h2 data-lang="ja">学歴・経歴</h2></div><div class="timeline"><div class="entry"><time><span data-lang="en">May 2026 – Present</span><span data-lang="ja">2026年5月 – 現在</span></time><div><h3 data-lang="en">Research Intern · <span class="phrase">LY Corporation Research</span></h3><h3 data-lang="ja">LINEヤフー研究所 · 研究インターン</h3></div></div><div class="entry"><time><span data-lang="en">Apr 2026 – Present</span><span data-lang="ja">2026年4月 – 現在</span></time><div><h3 data-lang="en">Meiji University, <span class="phrase">Graduate School of</span> <span class="phrase">Advanced Mathematical Sciences</span><br>Master's Program in <span class="phrase">Frontier Media Science</span></h3><h3 data-lang="ja">明治大学大学院 先端数理科学研究科<br>先端メディアサイエンス専攻 修士課程</h3><p data-lang="en">Expected completion: Mar 2028</p><p data-lang="ja">2028年3月修了予定</p></div></div><div class="entry"><time><span data-lang="en">Apr 2022 – Mar 2026</span><span data-lang="ja">2022年4月 – 2026年3月</span></time><div><h3 data-lang="en">Meiji University, <span class="phrase">School of Interdisciplinary</span> <span class="phrase">Mathematical Sciences</span><br>Department of <span class="phrase">Frontier Media Science</span></h3><h3 data-lang="ja">明治大学 総合数理学部<br>先端メディアサイエンス学科</h3></div></div></div></div></section>
+    <section class="content" id="experience"><div class="wrap"><div class="section-head"><h2 data-lang="en">Experience</h2><h2 data-lang="ja">学歴・経歴</h2></div><div class="timeline"><div class="entry"><time><span data-lang="en">May 2026 – Present</span><span data-lang="ja">2026年5月 – 現在</span></time><div><h3 data-lang="en">Research Intern · <span class="phrase">LY Corporation Research</span></h3><h3 data-lang="ja">LINEヤフー研究所 · 研究インターン</h3></div></div><div class="entry"><time><span data-lang="en">Apr 2026 – Present</span><span data-lang="ja">2026年4月 – 現在</span></time><div><h3 data-lang="en">Meiji University, <span class="phrase">Graduate School of</span> <span class="phrase">Advanced Mathematical Sciences</span><br>Master's Program in <span class="phrase">Frontier Media Science</span></h3><h3 data-lang="ja">明治大学大学院 先端数理科学研究科<br>先端メディアサイエンス専攻 修士課程</h3><p data-lang="en">Expected completion: Mar 2028</p><p data-lang="ja">2028年3月修了予定</p></div></div><div class="entry"><time><span data-lang="en">Apr 2022 – Mar 2026</span><span data-lang="ja">2022年4月 – 2026年3月</span></time><div><h3 data-lang="en">Meiji University, <span class="phrase">School of Interdisciplinary</span> <span class="phrase">Mathematical Sciences</span><br>Department of <span class="phrase">Frontier Media Science</span></h3><h3 data-lang="ja">明治大学 総合数理学部<br>先端メディアサイエンス学科</h3><p data-lang="en">Graduated in March 2026</p><p data-lang="ja">2026年3月卒業</p></div></div></div></div></section>
     <section class="contact" id="contact"><div class="wrap"><h2 data-lang="en">Contact</h2><h2 data-lang="ja">連絡先</h2><div class="contact-grid"><div class="contact-item"><h3>Email</h3><p><a href="mailto:ky.motoe@gmail.com">ky.motoe@gmail.com</a></p><p><a href="mailto:cs262047@meiji.ac.jp">cs262047@meiji.ac.jp</a></p></div><div class="contact-item"><h3>LinkedIn</h3><a href="https://www.linkedin.com/in/ky3" target="_blank" rel="noopener noreferrer">linkedin.com/in/ky3 ↗</a></div></div></div></section>
   </main><footer><div class="wrap"><span>© <span id="year">2026</span> Koyo Motoe</span><span>Meiji University · Tokyo, Japan</span></div></footer>
   <script>
