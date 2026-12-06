@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="カーソルで経路をたどるとき、人は曲がり角を見越して手前から減速します。本研究では、こうした先読みをステアリング則に取り入れ、経路上の操作速度と全体の操作時間を予測しました。">
+  <meta name="theme-color" content="#2d506f">
+  <meta property="og:title" content="進行方向の先読みからステアリング時間を予測する">
+  <meta property="og:description" content="カーソルで経路をたどるとき、人は曲がり角を見越して手前から減速します。本研究では、こうした先読みをステアリング則に取り入れ、経路上の操作速度と全体の操作時間を予測しました。">
+  <meta property="og:url" content="https://kyoote.github.io/portfolio/ja/research/chi-2026-steering/">
+  <meta property="og:image" content="https://kyoote.github.io/portfolio/research/chi-2026-steering/thumbnail.jpg">
+  <title>進行方向の先読みからステアリング時間を予測する | 元永航陽</title>
+  <link rel="canonical" href="https://kyoote.github.io/portfolio/ja/research/chi-2026-steering/">
+  <link rel="alternate" hreflang="en" href="https://kyoote.github.io/portfolio/research/chi-2026-steering/">
+  <link rel="alternate" hreflang="ja" href="https://kyoote.github.io/portfolio/ja/research/chi-2026-steering/">
+  <link rel="stylesheet" href="../../../research/research.css">
+  <script src="../../../research/project.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <a href="../../#publications" data-file-href="../../index.html#publications">Koyo Motoe</a>
+      <nav aria-label="表示言語"><a href="../../../research/chi-2026-steering/" data-file-href="../../../research/chi-2026-steering/index.html" lang="en" hreflang="en">EN</a><span aria-current="page">JA</span></nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <header class="project-header">
+      <p class="venue">ACM CHI 2026 · ポスター発表 <span class="publication-date">· 公開 <time datetime="2026-04-13">2026/04</time></span></p>
+      <p class="paper-title">Deriving Steering Time Models for Paths with Corners of Varying Curvature Based on Preview-Based Velocity Control</p>
+      <h1>進行方向の先読みからステアリング時間を予測する</h1>
+      <div class="project-carousel" data-carousel data-multiple><div class="carousel-viewport"><div class="carousel-track"><figure aria-hidden="false"><img src="../../../research/chi-2026-steering/steering-45-start.png" data-animation="../../../research/chi-2026-steering/steering-45.gif" data-end="../../../research/chi-2026-steering/steering-45.png" data-duration="2830" width="960" height="414" alt="曲がる角度が45度の経路をたどる実験画面"></figure><figure aria-hidden="true"><img src="../../../research/chi-2026-steering/steering-90-start.png" data-animation="../../../research/chi-2026-steering/steering-90.gif" data-end="../../../research/chi-2026-steering/steering-90.png" data-duration="2910" width="960" height="414" alt="曲がる角度が90度の経路をたどる実験画面"></figure><figure aria-hidden="true"><img src="../../../research/chi-2026-steering/steering-135-start.png" data-animation="../../../research/chi-2026-steering/steering-135.gif" data-end="../../../research/chi-2026-steering/steering-135.png" data-duration="3080" width="960" height="414" alt="曲がる角度が135度の経路をたどる実験画面"></figure></div></div><button type="button" class="carousel-arrow" data-carousel-step="-1" aria-label="前の角度" hidden><span aria-hidden="true">▽</span></button><button type="button" class="carousel-arrow" data-carousel-step="1" aria-label="次の角度" hidden><span aria-hidden="true">▽</span></button></div>
+      <p class="actions"><a class="primary" href="../../../research/chi-2026-steering/chi-2026-steering.pdf" type="application/pdf">論文PDFを読む ↗</a> <a href="https://doi.org/10.1145/3772363.3798500">論文ページ ↗</a></p>
+    </header>
+    <section aria-labelledby="overview">
+      <h2 id="overview">研究概要</h2>
+      <p class="intro">カーソルで経路をたどるとき、人は曲がり角を見越して手前から減速します。<br>本研究では、こうした先読みをステアリング則に取り入れ、経路上の操作速度と全体の操作時間を予測しました。</p>
+    </section>
+    <section aria-labelledby="contribution">
+      <h2 id="contribution">この研究の新しいところ</h2>
+      <p>この研究では、進行方向にどれだけ直進できるかと、その時点の速度でどれだけ先まで進める必要があるかを比べ、曲がり角の手前で減速を始める仕組みをモデル化しました。</p>
+      <p><strong>曲がり角の手前でいつ減速し、経路のどこで速度が変わるかを、経路の形から見積もれるようにしました。</strong><br>簡易モデルでは、経路の座標から難しさを計算できるため、たとえば曲がり角の丸みを変えた設計案を、試作前に比較する手がかりになります。</p>
+    </section>
+    <section aria-labelledby="model">
+      <h2 id="model">先読みで速度が変わる仕組み</h2>
+      <p>経路に沿って速度を更新し、各区間の所要時間を足し合わせて全体の操作時間を見積もります。</p>
+      <figure>
+        <a href="../../../research/chi-2026-steering/preview-control.png" aria-label="図を拡大">
+          <img src="../../../research/chi-2026-steering/preview-control.png" width="1560" height="198" alt="曲がり角に近づく3段階。直進できる距離が、現在の速度に必要な距離より長い状態から、等しい状態を経て、短い状態になる。">
+        </a>
+        <figcaption>左から、減速前、減速を始める境目、速度を抑えた状態。 <a href="../../../research/chi-2026-steering/preview-control.png">図を拡大 ↗</a><br>
+          元永ら、CHI EA 2026の図2より（図のみ抜粋） · CC BY 4.0
+        </figcaption>
+      </figure>
+    </section>
+    <section aria-labelledby="results">
+      <h2 id="results">実験と結果</h2>
+      <p>10名の参加者が、幅・曲がる角度・曲率半径の異なる経路をマウスでたどりました。<br>先読みを取り入れたモデルは、比較した既存モデルよりも、実測した操作時間によく適合しました。</p>
+      <table aria-labelledby="results" aria-describedby="fit-note">
+        <thead><tr><th scope="col">モデル</th><th scope="col">Adjusted R²</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">基準のステアリング則</th><td>0.870</td></tr>
+          <tr><th scope="row">比較した既存モデルの最高値</th><td>0.937</td></tr>
+          <tr><th scope="row"><strong>簡易先読みモデル</strong>（提案モデル）</th><td class="proposed-fit">0.972</td></tr>
+          <tr><th scope="row"><strong>一般先読みモデル</strong>（提案モデル）</th><td class="proposed-fit"><strong>0.983</strong></td></tr>
+        </tbody>
+      </table>
+      <p class="table-note" id="fit-note">※ Adjusted R²は、モデルの複雑さを考慮したうえで、実測した操作時間への当てはまりを示します。1に近いほどよく当てはまります。</p>
+    </section>
+    <section aria-labelledby="publication">
+      <h2 id="publication">書誌情報</h2>
+      <p><strong>Koyo Motoe</strong>, Nobuhito Kasahara, Shota Yamanaka, Wolfgang Stuerzlinger, and Homei Miyashita. Deriving Steering Time Models for Paths with Corners of Varying Curvature Based on Preview-Based Velocity Control. <cite>Proceedings of the Extended Abstracts of the 2026 CHI Conference on Human Factors in Computing Systems (CHI EA ’26)</cite>, Article 204, pp. 1–6, 2026.</p>
+      <p><a href="https://doi.org/10.1145/3772363.3798500">DOI 10.1145/3772363.3798500</a></p>
+    </section>
+    <section class="pdf-preview" aria-labelledby="paper-pdf">
+      <h2 id="paper-pdf">論文PDF</h2>
+      <p><a href="../../../research/chi-2026-steering/chi-2026-steering.pdf" type="application/pdf">PDFを別に開く ↗</a></p>
+      <iframe src="../../../research/chi-2026-steering/chi-2026-steering.pdf" title="論文PDF" loading="lazy"></iframe>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap"><a href="../../#publications" data-file-href="../../index.html#publications">← 戻る</a><span>元永航陽</span></div>
+  </footer>
+</body>
+</html>

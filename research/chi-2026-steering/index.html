@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="People often slow down before reaching a bend. We extend the steering law with a model that uses the path ahead to estimate how speed changes as people steer a cursor.">
+  <meta name="theme-color" content="#2d506f">
+  <meta property="og:title" content="Predicting steering time by looking ahead">
+  <meta property="og:description" content="People often slow down before reaching a bend. We extend the steering law with a model that uses the path ahead to estimate how speed changes as people steer a cursor.">
+  <meta property="og:url" content="https://kyoote.github.io/portfolio/research/chi-2026-steering/">
+  <meta property="og:image" content="https://kyoote.github.io/portfolio/research/chi-2026-steering/thumbnail.jpg">
+  <title>Predicting steering time by looking ahead | Koyo Motoe</title>
+  <link rel="canonical" href="https://kyoote.github.io/portfolio/research/chi-2026-steering/">
+  <link rel="alternate" hreflang="en" href="https://kyoote.github.io/portfolio/research/chi-2026-steering/">
+  <link rel="alternate" hreflang="ja" href="https://kyoote.github.io/portfolio/ja/research/chi-2026-steering/">
+  <link rel="stylesheet" href="../research.css">
+  <script src="../project.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <a href="../../#publications" data-file-href="../../index.html#publications">Koyo Motoe</a>
+      <nav aria-label="Language"><span aria-current="page">EN</span><a href="../../ja/research/chi-2026-steering/" data-file-href="../../ja/research/chi-2026-steering/index.html" lang="ja" hreflang="ja">JA</a></nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <header class="project-header">
+      <p class="venue">ACM CHI 2026 · Poster presentation <span class="publication-date">· Published <time datetime="2026-04-13">2026/04</time></span></p>
+      <p class="paper-title">Deriving Steering Time Models for Paths with Corners of Varying Curvature Based on Preview-Based Velocity Control</p>
+      <h1>Predicting steering time by looking ahead</h1>
+      <div class="project-carousel" data-carousel data-multiple><div class="carousel-viewport"><div class="carousel-track"><figure aria-hidden="false"><img src="./steering-45-start.png" data-animation="./steering-45.gif" data-end="./steering-45.png" data-duration="2830" width="960" height="414" alt="Experimental task with a 45-degree turn"></figure><figure aria-hidden="true"><img src="./steering-90-start.png" data-animation="./steering-90.gif" data-end="./steering-90.png" data-duration="2910" width="960" height="414" alt="Experimental task with a 90-degree turn"></figure><figure aria-hidden="true"><img src="./steering-135-start.png" data-animation="./steering-135.gif" data-end="./steering-135.png" data-duration="3080" width="960" height="414" alt="Experimental task with a 135-degree turn"></figure></div></div><button type="button" class="carousel-arrow" data-carousel-step="-1" aria-label="Previous angle" hidden><span aria-hidden="true">▽</span></button><button type="button" class="carousel-arrow" data-carousel-step="1" aria-label="Next angle" hidden><span aria-hidden="true">▽</span></button></div>
+      <p class="actions"><a class="primary" href="./chi-2026-steering.pdf" type="application/pdf">Read the paper (PDF) ↗</a> <a href="https://doi.org/10.1145/3772363.3798500">Paper ↗</a></p>
+    </header>
+    <section aria-labelledby="overview">
+      <h2 id="overview">Overview</h2>
+      <p class="intro">People often slow down before reaching a bend.<br>We extend the steering law with a model that uses the path ahead to estimate how speed changes as people steer a cursor.</p>
+    </section>
+    <section aria-labelledby="contribution">
+      <h2 id="contribution">What's new in this study</h2>
+      <p>We model when people start slowing down before a bend by comparing two distances: how far the cursor can travel straight ahead before reaching the path boundary, and how much distance it needs ahead at its current speed.</p>
+      <p><strong>The model uses path geometry to estimate when users begin slowing before a bend and how their speed changes along the path.</strong><br>The simplified model computes difficulty from path coordinates, so designers can compare options such as different corner radii before prototyping.</p>
+    </section>
+    <section aria-labelledby="model">
+      <h2 id="model">How the preview model works</h2>
+      <p>The model updates speed along the path and adds up the time for each segment to estimate total steering time.</p>
+      <figure>
+        <a href="./preview-control.png" aria-label="Enlarge figure">
+          <img src="./preview-control.png" width="1560" height="198" alt="Three stages of approaching a bend. The available distance ahead falls from greater than, to equal to, to less than the distance required at the current speed.">
+        </a>
+        <figcaption>From left to right: before slowdown, the slowdown threshold, and reduced speed. <a href="./preview-control.png">Enlarge figure ↗</a><br>
+          Figure 2 from Motoe et al., CHI EA 2026 (cropped) · CC BY 4.0
+        </figcaption>
+      </figure>
+    </section>
+    <section aria-labelledby="results">
+      <h2 id="results">Experiment and results</h2>
+      <p>Ten participants dragged a cursor along paths with different widths, turn angles, and curve radii.<br>The preview-based models fit the observed movement times better than the comparison models.</p>
+      <table aria-labelledby="results" aria-describedby="fit-note">
+        <thead><tr><th scope="col">Model</th><th scope="col">Adjusted R²</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Baseline steering law</th><td>0.870</td></tr>
+          <tr><th scope="row">Best prior model tested</th><td>0.937</td></tr>
+          <tr><th scope="row"><strong>Simplified preview-based model</strong> (proposed)</th><td class="proposed-fit">0.972</td></tr>
+          <tr><th scope="row"><strong>General preview-based model</strong> (proposed)</th><td class="proposed-fit"><strong>0.983</strong></td></tr>
+        </tbody>
+      </table>
+      <p class="table-note" id="fit-note">Adjusted R² describes model fit to observed steering times while accounting for model complexity. Values closer to 1 indicate a better fit.</p>
+    </section>
+    <section aria-labelledby="publication">
+      <h2 id="publication">Publication</h2>
+      <p><strong>Koyo Motoe</strong>, Nobuhito Kasahara, Shota Yamanaka, Wolfgang Stuerzlinger, and Homei Miyashita. Deriving Steering Time Models for Paths with Corners of Varying Curvature Based on Preview-Based Velocity Control. <cite>Proceedings of the Extended Abstracts of the 2026 CHI Conference on Human Factors in Computing Systems (CHI EA ’26)</cite>, Article 204, pp. 1–6, 2026.</p>
+      <p><a href="https://doi.org/10.1145/3772363.3798500">DOI 10.1145/3772363.3798500</a></p>
+    </section>
+    <section class="pdf-preview" aria-labelledby="paper-pdf">
+      <h2 id="paper-pdf">Paper PDF</h2>
+      <p><a href="./chi-2026-steering.pdf" type="application/pdf">Open the PDF separately ↗</a></p>
+      <iframe src="./chi-2026-steering.pdf" title="Paper PDF" loading="lazy"></iframe>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap"><a href="../../#publications" data-file-href="../../index.html#publications">← Back</a><span>Koyo Motoe</span></div>
+  </footer>
+</body>
+</html>

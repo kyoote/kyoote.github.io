@@ -1,0 +1,59 @@
+:root{--paper:#fcfcfc;--ink:#17191b;--muted:#596065;--line:#d8dbdc;--blue:#2d506f;--link:#234f78;--result:#9e3039}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,"Helvetica Neue","Noto Sans JP",Meiryo,sans-serif;line-height:1.7}
+a{color:var(--link);text-underline-offset:.2em}
+a:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+.wrap{width:min(1120px,calc(100% - 64px));margin-inline:auto}
+.top,footer{background:var(--blue);color:#fff}
+.top{position:sticky;top:0;z-index:1}
+.top a,footer a{color:inherit}
+.top .wrap,footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px;font-size:.88rem}
+.top nav{display:flex;gap:12px;white-space:nowrap}
+.top [aria-current]{font-weight:700;text-decoration:underline;text-underline-offset:.2em}
+.project-header{padding:clamp(28px,6vw,60px) 0 28px}
+.venue{color:var(--link);font-weight:700;font-size:.88rem;margin:0 0 6px}
+.publication-date{color:var(--muted);font-weight:400;white-space:nowrap}
+.paper-title{color:var(--ink);font-weight:700;font-size:.95rem;margin:0 0 14px}
+h1{font-size:clamp(1.65rem,4vw,2.5rem);line-height:1.25;letter-spacing:-.025em;margin:0 0 14px}
+.intro{font-size:1.06rem;margin:0;text-wrap:pretty}
+html[lang="ja"] .intro{line-break:strict}
+.project-carousel{position:relative;width:min(100%,1036px);margin-top:20px}
+.project-carousel[data-multiple]{padding-inline:clamp(28px,4vw,38px)}
+.carousel-viewport{overflow:hidden;touch-action:pan-y;border-radius:4px}
+.carousel-track{display:flex;transition:transform .42s ease}
+.carousel-track figure{flex:0 0 100%;min-width:0;margin:0}
+.carousel-track img{padding:0}
+.carousel-arrow{position:absolute;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:clamp(23px,3.5vw,32px);height:36px;padding:0;border:1px solid var(--line);border-radius:4px;background:var(--paper);color:var(--link);font:inherit;font-weight:700;cursor:pointer}
+.carousel-arrow[hidden]{display:none}
+.carousel-arrow[data-carousel-step="-1"]{left:0}
+.carousel-arrow[data-carousel-step="1"]{right:0}
+.carousel-arrow[data-carousel-step="-1"] span{transform:rotate(90deg)}
+.carousel-arrow[data-carousel-step="1"] span{transform:rotate(-90deg)}
+.carousel-arrow:hover{background:#eaf0f5}
+.carousel-arrow:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.carousel-track{transition:none}}
+.project-thumbnail{display:block;width:min(100%,860px);height:auto;aspect-ratio:16/9;object-fit:cover;margin-top:20px;border:1px solid var(--line)}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin:20px 0 0}
+.actions .primary{display:inline-block;background:var(--blue);color:#fff;border-radius:4px;padding:7px 14px;text-decoration:none;font-weight:700}
+.actions .primary:hover{text-decoration:underline}
+main>section{border-top:1px solid var(--line);padding:22px 0 26px}
+h2{font-size:clamp(1.2rem,2.5vw,1.55rem);line-height:1.35;margin:0 0 10px}
+section p{margin:0 0 10px}
+figure{margin:18px 0 0}
+.simulation-figure{max-width:720px}
+figure img{display:block;width:100%;height:auto;border:1px solid var(--line);padding:5px;background:#fff}
+figcaption{color:var(--muted);font-size:.85rem;margin-top:8px}
+table{width:100%;max-width:32rem;border-collapse:collapse;margin-top:16px;font-size:.9rem}
+th,td{padding:8px 12px}
+thead{background:#eaf0f5;color:var(--blue)}
+tbody tr:nth-child(even){background:#f0f3f6}
+th{text-align:start}
+th:last-child,td{text-align:end;font-variant-numeric:tabular-nums}
+tbody th{font-weight:400}
+.proposed-fit{color:var(--result);white-space:nowrap}
+section .table-note{max-width:32rem;margin:8px 0 0;color:var(--muted);font-size:.72rem}
+footer .wrap{padding-block:12px}
+.pdf-preview p{margin:10px 0}
+.pdf-preview iframe{display:block;width:min(100%,800px);height:clamp(320px,52vh,520px);border:1px solid var(--line)}
+@media(max-width:760px){.wrap{width:min(calc(100% - 36px),560px)}}
+@media(max-width:420px){th,td{padding-inline:7px}}

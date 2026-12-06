@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="{{lang}}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="{{description}}">
+  <meta name="theme-color" content="#2d506f">
+  <meta property="og:title" content="{{title}}">
+  <meta property="og:description" content="{{description}}">
+  <meta property="og:url" content="{{canonical}}">
+  {{socialImage}}
+  <title>{{title}} | {{name}}</title>
+  <link rel="canonical" href="{{canonical}}">
+  <link rel="alternate" hreflang="en" href="{{enUrl}}">
+  <link rel="alternate" hreflang="ja" href="{{jaUrl}}">
+  <link rel="stylesheet" href="{{shared}}research.css">
+  <script src="{{shared}}project.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <a href="../../#publications" data-file-href="../../index.html#publications">Koyo Motoe</a>
+      <nav aria-label="{{languageLabel}}">{{languageLinks}}</nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <header class="project-header">
+      <p class="venue">{{venue}}{{published}}</p>
+      <p class="paper-title">{{paperTitle}}</p>
+      <h1>{{title}}</h1>
+      {{heroImage}}
+      <p class="actions">{{actions}}</p>
+    </header>
+    <section aria-labelledby="overview">
+      <h2 id="overview">{{overviewHeading}}</h2>
+      <p class="intro">{{intro}}</p>
+    </section>
+{{sections}}
+{{pdf}}
+  </main>
+  <footer>
+    <div class="wrap"><a href="../../#publications" data-file-href="../../index.html#publications">{{back}}</a><span>{{name}}</span></div>
+  </footer>
+</body>
+</html>

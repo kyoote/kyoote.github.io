@@ -1,0 +1,70 @@
+{
+  "pdf": "chi-2026-steering.pdf",
+  "doi": "https://doi.org/10.1145/3772363.3798500",
+  "thumbnail": "thumbnail.jpg",
+  "en": {
+    "description": "People often slow down before reaching a bend. We extend the steering law with a model that uses the path ahead to estimate how speed changes as people steer a cursor.",
+    "title": "Predicting steering time by looking ahead",
+    "venue": "ACM CHI 2026 · Poster presentation",
+    "intro": [
+      "People often slow down before reaching a bend.",
+      "We extend the steering law with a model that uses the path ahead to estimate how speed changes as people steer a cursor."
+    ],
+    "sectionsHtml": "    <section aria-labelledby=\"contribution\">\n      <h2 id=\"contribution\">What's new in this study</h2>\n      <p>We model when people start slowing down before a bend by comparing two distances: how far the cursor can travel straight ahead before reaching the path boundary, and how much distance it needs ahead at its current speed.</p>\n      <p><strong>The model uses path geometry to estimate when users begin slowing before a bend and how their speed changes along the path.</strong><br>The simplified model computes difficulty from path coordinates, so designers can compare options such as different corner radii before prototyping.</p>\n    </section>\n    <section aria-labelledby=\"model\">\n      <h2 id=\"model\">How the preview model works</h2>\n      <p>The model updates speed along the path and adds up the time for each segment to estimate total steering time.</p>\n      <figure>\n        <a href=\"{{assetPath}}preview-control.png\" aria-label=\"Enlarge figure\">\n          <img src=\"{{assetPath}}preview-control.png\" width=\"1560\" height=\"198\" alt=\"Three stages of approaching a bend. The available distance ahead falls from greater than, to equal to, to less than the distance required at the current speed.\">\n        </a>\n        <figcaption>From left to right: before slowdown, the slowdown threshold, and reduced speed. <a href=\"{{assetPath}}preview-control.png\">Enlarge figure ↗</a><br>\n          Figure 2 from Motoe et al., CHI EA 2026 (cropped) · CC BY 4.0\n        </figcaption>\n      </figure>\n    </section>\n    <section aria-labelledby=\"results\">\n      <h2 id=\"results\">Experiment and results</h2>\n      <p>Ten participants dragged a cursor along paths with different widths, turn angles, and curve radii.<br>The preview-based models fit the observed movement times better than the comparison models.</p>\n      <table aria-labelledby=\"results\" aria-describedby=\"fit-note\">\n        <thead><tr><th scope=\"col\">Model</th><th scope=\"col\">Adjusted R²</th></tr></thead>\n        <tbody>\n          <tr><th scope=\"row\">Baseline steering law</th><td>0.870</td></tr>\n          <tr><th scope=\"row\">Best prior model tested</th><td>0.937</td></tr>\n          <tr><th scope=\"row\"><strong>Simplified preview-based model</strong> (proposed)</th><td class=\"proposed-fit\">0.972</td></tr>\n          <tr><th scope=\"row\"><strong>General preview-based model</strong> (proposed)</th><td class=\"proposed-fit\"><strong>0.983</strong></td></tr>\n        </tbody>\n      </table>\n      <p class=\"table-note\" id=\"fit-note\">Adjusted R² describes model fit to observed steering times while accounting for model complexity. Values closer to 1 indicate a better fit.</p>\n    </section>\n    <section aria-labelledby=\"publication\">\n      <h2 id=\"publication\">Publication</h2>\n      <p><strong>Koyo Motoe</strong>, Nobuhito Kasahara, Shota Yamanaka, Wolfgang Stuerzlinger, and Homei Miyashita. Deriving Steering Time Models for Paths with Corners of Varying Curvature Based on Preview-Based Velocity Control. <cite>Proceedings of the Extended Abstracts of the 2026 CHI Conference on Human Factors in Computing Systems (CHI EA ’26)</cite>, Article 204, pp. 1–6, 2026.</p>\n      <p><a href=\"https://doi.org/10.1145/3772363.3798500\">DOI 10.1145/3772363.3798500</a></p>\n    </section>",
+    "thumbnailAlt": "The experimental task, tracing a path with a bend from the green start to the blue finish."
+  },
+  "ja": {
+    "description": "カーソルで経路をたどるとき、人は曲がり角を見越して手前から減速します。本研究では、こうした先読みをステアリング則に取り入れ、経路上の操作速度と全体の操作時間を予測しました。",
+    "title": "進行方向の先読みからステアリング時間を予測する",
+    "venue": "ACM CHI 2026 · ポスター発表",
+    "intro": [
+      "カーソルで経路をたどるとき、人は曲がり角を見越して手前から減速します。",
+      "本研究では、こうした先読みをステアリング則に取り入れ、経路上の操作速度と全体の操作時間を予測しました。"
+    ],
+    "sectionsHtml": "    <section aria-labelledby=\"contribution\">\n      <h2 id=\"contribution\">この研究の新しいところ</h2>\n      <p>この研究では、進行方向にどれだけ直進できるかと、その時点の速度でどれだけ先まで進める必要があるかを比べ、曲がり角の手前で減速を始める仕組みをモデル化しました。</p>\n      <p><strong>曲がり角の手前でいつ減速し、経路のどこで速度が変わるかを、経路の形から見積もれるようにしました。</strong><br>簡易モデルでは、経路の座標から難しさを計算できるため、たとえば曲がり角の丸みを変えた設計案を、試作前に比較する手がかりになります。</p>\n    </section>\n    <section aria-labelledby=\"model\">\n      <h2 id=\"model\">先読みで速度が変わる仕組み</h2>\n      <p>経路に沿って速度を更新し、各区間の所要時間を足し合わせて全体の操作時間を見積もります。</p>\n      <figure>\n        <a href=\"{{assetPath}}preview-control.png\" aria-label=\"図を拡大\">\n          <img src=\"{{assetPath}}preview-control.png\" width=\"1560\" height=\"198\" alt=\"曲がり角に近づく3段階。直進できる距離が、現在の速度に必要な距離より長い状態から、等しい状態を経て、短い状態になる。\">\n        </a>\n        <figcaption>左から、減速前、減速を始める境目、速度を抑えた状態。 <a href=\"{{assetPath}}preview-control.png\">図を拡大 ↗</a><br>\n          元永ら、CHI EA 2026の図2より（図のみ抜粋） · CC BY 4.0\n        </figcaption>\n      </figure>\n    </section>\n    <section aria-labelledby=\"results\">\n      <h2 id=\"results\">実験と結果</h2>\n      <p>10名の参加者が、幅・曲がる角度・曲率半径の異なる経路をマウスでたどりました。<br>先読みを取り入れたモデルは、比較した既存モデルよりも、実測した操作時間によく適合しました。</p>\n      <table aria-labelledby=\"results\" aria-describedby=\"fit-note\">\n        <thead><tr><th scope=\"col\">モデル</th><th scope=\"col\">Adjusted R²</th></tr></thead>\n        <tbody>\n          <tr><th scope=\"row\">基準のステアリング則</th><td>0.870</td></tr>\n          <tr><th scope=\"row\">比較した既存モデルの最高値</th><td>0.937</td></tr>\n          <tr><th scope=\"row\"><strong>簡易先読みモデル</strong>（提案モデル）</th><td class=\"proposed-fit\">0.972</td></tr>\n          <tr><th scope=\"row\"><strong>一般先読みモデル</strong>（提案モデル）</th><td class=\"proposed-fit\"><strong>0.983</strong></td></tr>\n        </tbody>\n      </table>\n      <p class=\"table-note\" id=\"fit-note\">※ Adjusted R²は、モデルの複雑さを考慮したうえで、実測した操作時間への当てはまりを示します。1に近いほどよく当てはまります。</p>\n    </section>\n    <section aria-labelledby=\"publication\">\n      <h2 id=\"publication\">書誌情報</h2>\n      <p><strong>Koyo Motoe</strong>, Nobuhito Kasahara, Shota Yamanaka, Wolfgang Stuerzlinger, and Homei Miyashita. Deriving Steering Time Models for Paths with Corners of Varying Curvature Based on Preview-Based Velocity Control. <cite>Proceedings of the Extended Abstracts of the 2026 CHI Conference on Human Factors in Computing Systems (CHI EA ’26)</cite>, Article 204, pp. 1–6, 2026.</p>\n      <p><a href=\"https://doi.org/10.1145/3772363.3798500\">DOI 10.1145/3772363.3798500</a></p>\n    </section>",
+    "thumbnailAlt": "曲がり角を含む経路を、緑の開始地点から青の終了地点までカーソルでたどる実験画面。"
+  },
+  "paperTitle": "Deriving Steering Time Models for Paths with Corners of Varying Curvature Based on Preview-Based Velocity Control",
+  "published": "2026-04-13",
+  "gallery": [
+    {
+      "label": "45°",
+      "gif": "steering-45.gif",
+      "still": "steering-45-start.png",
+      "width": 960,
+      "height": 414,
+      "alt": {
+        "ja": "曲がる角度が45度の経路をたどる実験画面",
+        "en": "Experimental task with a 45-degree turn"
+      },
+      "duration": 2830,
+      "end": "steering-45.png"
+    },
+    {
+      "label": "90°",
+      "gif": "steering-90.gif",
+      "still": "steering-90-start.png",
+      "width": 960,
+      "height": 414,
+      "alt": {
+        "ja": "曲がる角度が90度の経路をたどる実験画面",
+        "en": "Experimental task with a 90-degree turn"
+      },
+      "duration": 2910,
+      "end": "steering-90.png"
+    },
+    {
+      "label": "135°",
+      "gif": "steering-135.gif",
+      "still": "steering-135-start.png",
+      "width": 960,
+      "height": 414,
+      "alt": {
+        "ja": "曲がる角度が135度の経路をたどる実験画面",
+        "en": "Experimental task with a 135-degree turn"
+      },
+      "duration": 3080,
+      "end": "steering-135.png"
+    }
+  ]
+}

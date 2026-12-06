@@ -1,0 +1,97 @@
+{
+  "assetDirectory": "assets",
+  "pdf": "iss-2026-oblique-steering.pdf",
+  "doi": "https://doi.org/10.1145/3859328",
+  "thumbnail": "thumbnail.jpg",
+  "paperTitle": "Modeling Steering Times of Oblique 3D Paths",
+  "published": "2026-11-20",
+  "en": {
+    "title": "Predicting steering time for tilted paths",
+    "venue": "ACM ISS 2026 · Oral presentation",
+    "intro": [
+      "Steering through a circular path in VR takes longer when the path is tilted away from a front-facing view.",
+      "We predict how steering time changes with tilt using the shape of the path as seen by the user."
+    ],
+    "description": "Steering through a circular path in VR takes longer when the path is tilted away from a front-facing view. We predict how steering time changes with tilt using the shape of the path as seen by the user.",
+    "thumbnailAlt": "Side-by-side comparison of steering through 0° and 60° circular paths in VR.",
+    "sectionsHtml": "    <section aria-labelledby=\"contribution\">\n      <h2 id=\"contribution\">What's new in this study</h2>\n      <p>We extend the steering law with the path’s apparent length and width as well as how sharply it appears to curve at different points.</p>\n      <p><strong>We provide a quantitative guide for where to place a VR interface and which viewpoints to support.</strong><br>In one simulated condition, predicted steering time rose steeply beyond roughly 50° from a front-facing view.<br>Designers can estimate steering time from expected user positions to set acceptable viewing angles or decide when to reposition the interface as users move.</p>\n      <figure class=\"simulation-figure\">\n        <a href=\"{{assetPath}}predicted-steering-time.png\"><img src=\"{{assetPath}}predicted-steering-time.png\" width=\"2856\" height=\"1950\" alt=\"Predicted steering time by angle for nine path conditions. The top pink curve steepens beyond roughly 50 degrees.\" loading=\"lazy\"></a>\n        <figcaption>The horizontal axis shows the angle from a front-facing view (φ), and the vertical axis shows predicted steering time. The pink curve, for a path length of 80 m (A) and a width of 5 m (W), steepens beyond roughly 50°. Angles above 60° are model predictions beyond the experimental range.<br>Figure 8 from the paper · <a href=\"{{assetPath}}predicted-steering-time.png\">Enlarge figure ↗</a></figcaption>\n      </figure>\n    </section>\n    <section aria-labelledby=\"model\">\n      <h2 id=\"model\">How tilt changes the path’s appearance</h2>\n      <p>A circular path appears compressed when viewed at an angle, making parts of the path look narrower.<br>The proposed model accounts for those changes in the projected shape.</p>\n    </section>\n    <section aria-labelledby=\"results\">\n      <h2 id=\"results\">Experiment and results</h2>\n      <p>Twelve participants traced circular paths tilted at 0°, 20°, 40°, and 60° using a ray cast from a VR controller.<br>Steering times generally increased with tilt, and the error rate at 60° was significantly higher than at each of the other angles.<br>At 60°, participants also slowed in sections that appeared narrow from their viewpoint.</p>\n      <table aria-labelledby=\"results\" aria-describedby=\"fit-note\">\n        <thead><tr><th scope=\"col\">Model</th><th scope=\"col\">Adjusted R²</th></tr></thead>\n        <tbody>\n          <tr><th scope=\"row\">Baseline steering law</th><td>0.9024</td></tr>\n          <tr><th scope=\"row\"><strong>Model using apparent path length and width</strong> (proposed)</th><td class=\"proposed-fit\">0.9637</td></tr>\n          <tr><th scope=\"row\"><strong>Model also using local apparent curvature</strong> (proposed)</th><td class=\"proposed-fit\"><strong>0.9910</strong></td></tr>\n        </tbody>\n      </table>\n      <p class=\"table-note\" id=\"fit-note\">Adjusted R² describes model fit to observed steering times while accounting for model complexity. Values closer to 1 indicate a better fit.</p>\n      <p>The model that accounts for apparent curvature also gave the best predictions among the five models in cross-validation, with an R² of 0.9872 when holding out one of the 36 task conditions at a time.</p>\n    </section>\n    <section aria-labelledby=\"publication\">\n      <h2 id=\"publication\">Publication</h2>\n      <p><strong>Koyo Motoe</strong>, Taiyu Homma, Nobuhito Kasahara, Shota Yamanaka, Wolfgang Stuerzlinger, and Homei Miyashita. Modeling Steering Times of Oblique 3D Paths. <cite>Proceedings of the ACM on Human-Computer Interaction</cite>, Vol. 10, No. 8, Article ISS016, pp. 1–21, 2026.</p>\n      <p><a href=\"https://doi.org/10.1145/3859328\">DOI 10.1145/3859328</a></p>\n      <p><strong class=\"proposed-fit\">Best Paper Honorable Mention</strong> · <a href=\"https://www.miyashita.com/news/iss2026\">Award report ↗</a></p>\n    </section>"
+  },
+  "ja": {
+    "title": "斜めから見た経路の操作時間を予測する",
+    "venue": "ACM ISS 2026 · 口頭発表",
+    "intro": [
+      "VRで円形の経路をたどるとき、経路を傾けると、同じ経路でも操作に時間がかかります。",
+      "本研究では、ユーザの視点から見た経路の形を使って、傾きによる操作時間の違いを予測しました。"
+    ],
+    "description": "VRで円形の経路をたどるとき、経路を傾けると、同じ経路でも操作に時間がかかります。本研究では、ユーザの視点から見た経路の形を使って、傾きによる操作時間の違いを予測しました。",
+    "thumbnailAlt": "VRで0°と60°の円形経路をたどる操作の比較。",
+    "sectionsHtml": "    <section aria-labelledby=\"contribution\">\n      <h2 id=\"contribution\">この研究の新しいところ</h2>\n      <p>ステアリング則を拡張し、視点から見た経路の長さと幅に加え、経路の曲がり具合が場所によってどう変わるかも取り入れました。</p>\n      <p><strong>VRのUIをどこに置き、どこから操作できるようにするかを、予測時間に基づいて決めるための指針を示しました。</strong><br>シミュレーションでは、条件によっては正面から約50°を超えると予測時間が急に増えました。<br>想定する立ち位置ごとに操作時間を見積もり、操作を許容する角度の範囲や、ユーザの移動に合わせてUIを再配置するタイミングを検討できます。</p>\n      <figure class=\"simulation-figure\">\n        <a href=\"{{assetPath}}predicted-steering-time.png\"><img src=\"{{assetPath}}predicted-steering-time.png\" width=\"2856\" height=\"1950\" alt=\"傾きに対する予測操作時間を9条件で示したグラフ。最上段のピンクの線は50度付近から上昇が急になる。\" loading=\"lazy\"></a>\n        <figcaption>横軸はUIを正面から見たときに対する傾き（φ）、縦軸は提案モデルが予測した操作時間です。経路長 A = 80 m、幅 W = 5 m のピンクの線は、約50°を超えるあたりから上昇が急になります。60°より大きい角度は、実験範囲外のモデル予測です。<br>論文の図8 · <a href=\"{{assetPath}}predicted-steering-time.png\">図を拡大 ↗</a></figcaption>\n      </figure>\n    </section>\n    <section aria-labelledby=\"model\">\n      <h2 id=\"model\">傾きで経路の見え方が変わる仕組み</h2>\n      <p>円形の経路を正面から見ると円に見えますが、斜めから見るとつぶれて見え、一部の区間が狭くなります。<br>提案モデルは、このような視点から見た形の違いを反映します。</p>\n    </section>\n    <section aria-labelledby=\"results\">\n      <h2 id=\"results\">実験と結果</h2>\n      <p>12名の参加者が、VRコントローラから伸びるレイで、0°・20°・40°・60°に傾けた円形経路をたどりました。<br>傾きが大きいほど操作時間は概ね長くなり、60°では他の3条件よりも経路から外れるエラーが有意に増えました。<br>60°では、視点から見て経路が狭くなる区間で減速も見られました。</p>\n      <table aria-labelledby=\"results\" aria-describedby=\"fit-note\">\n        <thead><tr><th scope=\"col\">モデル</th><th scope=\"col\">Adjusted R²</th></tr></thead>\n        <tbody>\n          <tr><th scope=\"row\">基準のステアリング則</th><td>0.9024</td></tr>\n          <tr><th scope=\"row\"><strong>見かけの経路長と幅を使うモデル</strong> （提案モデル）</th><td class=\"proposed-fit\">0.9637</td></tr>\n          <tr><th scope=\"row\"><strong>経路に沿った見かけの曲率も使うモデル</strong> （提案モデル）</th><td class=\"proposed-fit\"><strong>0.9910</strong></td></tr>\n        </tbody>\n      </table>\n      <p class=\"table-note\" id=\"fit-note\">※ Adjusted R²は、モデルの複雑さを考慮したうえで、実測した操作時間への当てはまりを示します。1に近いほどよく当てはまります。</p>\n      <p>36条件のうち1条件ずつを除いて操作時間を予測した交差検証でも、見かけの曲率を取り入れたモデルが5つの比較モデルの中で最も高い予測精度を示しました（R² = 0.9872）。</p>\n    </section>\n    <section aria-labelledby=\"publication\">\n      <h2 id=\"publication\">書誌情報</h2>\n      <p><strong>Koyo Motoe</strong>, Taiyu Homma, Nobuhito Kasahara, Shota Yamanaka, Wolfgang Stuerzlinger, and Homei Miyashita. Modeling Steering Times of Oblique 3D Paths. <cite>Proceedings of the ACM on Human-Computer Interaction</cite>, Vol. 10, No. 8, Article ISS016, pp. 1–21, 2026.</p>\n      <p><a href=\"https://doi.org/10.1145/3859328\">DOI 10.1145/3859328</a></p>\n      <p><strong class=\"proposed-fit\">Best Paper Honorable Mention</strong> · <a href=\"https://www.miyashita.com/news/iss2026\">受賞報告 ↗</a></p>\n    </section>"
+  },
+  "gallery": [
+    {
+      "label": "0°",
+      "gif": "steering-0.gif",
+      "still": "steering-0-start.png",
+      "end": "steering-0-end.png",
+      "width": 960,
+      "height": 540,
+      "duration": 2120,
+      "alt": {
+        "ja": "VRで傾き0度の円形経路をたどる操作。",
+        "en": "Tracing a circular path tilted by 0 degrees in VR."
+      }
+    },
+    {
+      "label": "20°",
+      "gif": "steering-20.gif",
+      "still": "steering-20-start.png",
+      "end": "steering-20-end.png",
+      "width": 960,
+      "height": 540,
+      "duration": 2120,
+      "alt": {
+        "ja": "VRで傾き20度の円形経路をたどる操作。",
+        "en": "Tracing a circular path tilted by 20 degrees in VR."
+      }
+    },
+    {
+      "label": "40°",
+      "gif": "steering-40.gif",
+      "still": "steering-40-start.png",
+      "end": "steering-40-end.png",
+      "width": 960,
+      "height": 540,
+      "duration": 2120,
+      "alt": {
+        "ja": "VRで傾き40度の円形経路をたどる操作。",
+        "en": "Tracing a circular path tilted by 40 degrees in VR."
+      }
+    },
+    {
+      "label": "60°",
+      "gif": "steering-60.gif",
+      "still": "steering-60-start.png",
+      "end": "steering-60-end.png",
+      "width": 960,
+      "height": 540,
+      "duration": 2750,
+      "alt": {
+        "ja": "VRで傾き60度の円形経路をたどる操作。",
+        "en": "Tracing a circular path tilted by 60 degrees in VR."
+      }
+    },
+    {
+      "label": "0° vs. 60°",
+      "gif": "steering-0-vs-60.gif",
+      "still": "steering-0-vs-60-start.png",
+      "end": "steering-0-vs-60-end.png",
+      "width": 960,
+      "height": 540,
+      "duration": 3000,
+      "alt": {
+        "ja": "0度と60度の円形経路をたどる操作の比較。",
+        "en": "Side-by-side comparison of steering through 0- and 60-degree circular paths."
+      }
+    }
+  ]
+}

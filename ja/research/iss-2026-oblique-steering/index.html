@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="VRで円形の経路をたどるとき、経路を傾けると、同じ経路でも操作に時間がかかります。本研究では、ユーザの視点から見た経路の形を使って、傾きによる操作時間の違いを予測しました。">
+  <meta name="theme-color" content="#2d506f">
+  <meta property="og:title" content="斜めから見た経路の操作時間を予測する">
+  <meta property="og:description" content="VRで円形の経路をたどるとき、経路を傾けると、同じ経路でも操作に時間がかかります。本研究では、ユーザの視点から見た経路の形を使って、傾きによる操作時間の違いを予測しました。">
+  <meta property="og:url" content="https://kyoote.github.io/portfolio/ja/research/iss-2026-oblique-steering/">
+  <meta property="og:image" content="https://kyoote.github.io/portfolio/research/iss-2026-oblique-steering/assets/thumbnail.jpg">
+  <title>斜めから見た経路の操作時間を予測する | 元永航陽</title>
+  <link rel="canonical" href="https://kyoote.github.io/portfolio/ja/research/iss-2026-oblique-steering/">
+  <link rel="alternate" hreflang="en" href="https://kyoote.github.io/portfolio/research/iss-2026-oblique-steering/">
+  <link rel="alternate" hreflang="ja" href="https://kyoote.github.io/portfolio/ja/research/iss-2026-oblique-steering/">
+  <link rel="stylesheet" href="../../../research/research.css">
+  <script src="../../../research/project.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <a href="../../#publications" data-file-href="../../index.html#publications">Koyo Motoe</a>
+      <nav aria-label="表示言語"><a href="../../../research/iss-2026-oblique-steering/" data-file-href="../../../research/iss-2026-oblique-steering/index.html" lang="en" hreflang="en">EN</a><span aria-current="page">JA</span></nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <header class="project-header">
+      <p class="venue">ACM ISS 2026 · 口頭発表 <span class="publication-date">· 公開 <time datetime="2026-11-20">2026/11</time></span></p>
+      <p class="paper-title">Modeling Steering Times of Oblique 3D Paths</p>
+      <h1>斜めから見た経路の操作時間を予測する</h1>
+      <div class="project-carousel" data-carousel data-multiple><div class="carousel-viewport"><div class="carousel-track"><figure aria-hidden="false"><img src="../../../research/iss-2026-oblique-steering/assets/steering-0-start.png" data-animation="../../../research/iss-2026-oblique-steering/assets/steering-0.gif" data-end="../../../research/iss-2026-oblique-steering/assets/steering-0-end.png" data-duration="2120" width="960" height="540" alt="VRで傾き0度の円形経路をたどる操作。"></figure><figure aria-hidden="true"><img src="../../../research/iss-2026-oblique-steering/assets/steering-20-start.png" data-animation="../../../research/iss-2026-oblique-steering/assets/steering-20.gif" data-end="../../../research/iss-2026-oblique-steering/assets/steering-20-end.png" data-duration="2120" width="960" height="540" alt="VRで傾き20度の円形経路をたどる操作。"></figure><figure aria-hidden="true"><img src="../../../research/iss-2026-oblique-steering/assets/steering-40-start.png" data-animation="../../../research/iss-2026-oblique-steering/assets/steering-40.gif" data-end="../../../research/iss-2026-oblique-steering/assets/steering-40-end.png" data-duration="2120" width="960" height="540" alt="VRで傾き40度の円形経路をたどる操作。"></figure><figure aria-hidden="true"><img src="../../../research/iss-2026-oblique-steering/assets/steering-60-start.png" data-animation="../../../research/iss-2026-oblique-steering/assets/steering-60.gif" data-end="../../../research/iss-2026-oblique-steering/assets/steering-60-end.png" data-duration="2750" width="960" height="540" alt="VRで傾き60度の円形経路をたどる操作。"></figure><figure aria-hidden="true"><img src="../../../research/iss-2026-oblique-steering/assets/steering-0-vs-60-start.png" data-animation="../../../research/iss-2026-oblique-steering/assets/steering-0-vs-60.gif" data-end="../../../research/iss-2026-oblique-steering/assets/steering-0-vs-60-end.png" data-duration="3000" width="960" height="540" alt="0度と60度の円形経路をたどる操作の比較。"></figure></div></div><button type="button" class="carousel-arrow" data-carousel-step="-1" aria-label="前の角度" hidden><span aria-hidden="true">▽</span></button><button type="button" class="carousel-arrow" data-carousel-step="1" aria-label="次の角度" hidden><span aria-hidden="true">▽</span></button></div>
+      <p class="actions"><a class="primary" href="../../../research/iss-2026-oblique-steering/assets/iss-2026-oblique-steering.pdf" type="application/pdf">論文PDFを読む ↗</a> <a href="https://doi.org/10.1145/3859328">論文ページ ↗</a></p>
+    </header>
+    <section aria-labelledby="overview">
+      <h2 id="overview">研究概要</h2>
+      <p class="intro">VRで円形の経路をたどるとき、経路を傾けると、同じ経路でも操作に時間がかかります。<br>本研究では、ユーザの視点から見た経路の形を使って、傾きによる操作時間の違いを予測しました。</p>
+    </section>
+    <section aria-labelledby="contribution">
+      <h2 id="contribution">この研究の新しいところ</h2>
+      <p>ステアリング則を拡張し、視点から見た経路の長さと幅に加え、経路の曲がり具合が場所によってどう変わるかも取り入れました。</p>
+      <p><strong>VRのUIをどこに置き、どこから操作できるようにするかを、予測時間に基づいて決めるための指針を示しました。</strong><br>シミュレーションでは、条件によっては正面から約50°を超えると予測時間が急に増えました。<br>想定する立ち位置ごとに操作時間を見積もり、操作を許容する角度の範囲や、ユーザの移動に合わせてUIを再配置するタイミングを検討できます。</p>
+      <figure class="simulation-figure">
+        <a href="../../../research/iss-2026-oblique-steering/assets/predicted-steering-time.png"><img src="../../../research/iss-2026-oblique-steering/assets/predicted-steering-time.png" width="2856" height="1950" alt="傾きに対する予測操作時間を9条件で示したグラフ。最上段のピンクの線は50度付近から上昇が急になる。" loading="lazy"></a>
+        <figcaption>横軸はUIを正面から見たときに対する傾き（φ）、縦軸は提案モデルが予測した操作時間です。経路長 A = 80 m、幅 W = 5 m のピンクの線は、約50°を超えるあたりから上昇が急になります。60°より大きい角度は、実験範囲外のモデル予測です。<br>論文の図8 · <a href="../../../research/iss-2026-oblique-steering/assets/predicted-steering-time.png">図を拡大 ↗</a></figcaption>
+      </figure>
+    </section>
+    <section aria-labelledby="model">
+      <h2 id="model">傾きで経路の見え方が変わる仕組み</h2>
+      <p>円形の経路を正面から見ると円に見えますが、斜めから見るとつぶれて見え、一部の区間が狭くなります。<br>提案モデルは、このような視点から見た形の違いを反映します。</p>
+    </section>
+    <section aria-labelledby="results">
+      <h2 id="results">実験と結果</h2>
+      <p>12名の参加者が、VRコントローラから伸びるレイで、0°・20°・40°・60°に傾けた円形経路をたどりました。<br>傾きが大きいほど操作時間は概ね長くなり、60°では他の3条件よりも経路から外れるエラーが有意に増えました。<br>60°では、視点から見て経路が狭くなる区間で減速も見られました。</p>
+      <table aria-labelledby="results" aria-describedby="fit-note">
+        <thead><tr><th scope="col">モデル</th><th scope="col">Adjusted R²</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">基準のステアリング則</th><td>0.9024</td></tr>
+          <tr><th scope="row"><strong>見かけの経路長と幅を使うモデル</strong> （提案モデル）</th><td class="proposed-fit">0.9637</td></tr>
+          <tr><th scope="row"><strong>経路に沿った見かけの曲率も使うモデル</strong> （提案モデル）</th><td class="proposed-fit"><strong>0.9910</strong></td></tr>
+        </tbody>
+      </table>
+      <p class="table-note" id="fit-note">※ Adjusted R²は、モデルの複雑さを考慮したうえで、実測した操作時間への当てはまりを示します。1に近いほどよく当てはまります。</p>
+      <p>36条件のうち1条件ずつを除いて操作時間を予測した交差検証でも、見かけの曲率を取り入れたモデルが5つの比較モデルの中で最も高い予測精度を示しました（R² = 0.9872）。</p>
+    </section>
+    <section aria-labelledby="publication">
+      <h2 id="publication">書誌情報</h2>
+      <p><strong>Koyo Motoe</strong>, Taiyu Homma, Nobuhito Kasahara, Shota Yamanaka, Wolfgang Stuerzlinger, and Homei Miyashita. Modeling Steering Times of Oblique 3D Paths. <cite>Proceedings of the ACM on Human-Computer Interaction</cite>, Vol. 10, No. 8, Article ISS016, pp. 1–21, 2026.</p>
+      <p><a href="https://doi.org/10.1145/3859328">DOI 10.1145/3859328</a></p>
+      <p><strong class="proposed-fit">Best Paper Honorable Mention</strong> · <a href="https://www.miyashita.com/news/iss2026">受賞報告 ↗</a></p>
+    </section>
+    <section class="pdf-preview" aria-labelledby="paper-pdf">
+      <h2 id="paper-pdf">論文PDF</h2>
+      <p><a href="../../../research/iss-2026-oblique-steering/assets/iss-2026-oblique-steering.pdf" type="application/pdf">PDFを別に開く ↗</a></p>
+      <iframe src="../../../research/iss-2026-oblique-steering/assets/iss-2026-oblique-steering.pdf" title="論文PDF" loading="lazy"></iframe>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap"><a href="../../#publications" data-file-href="../../index.html#publications">← 戻る</a><span>元永航陽</span></div>
+  </footer>
+</body>
+</html>

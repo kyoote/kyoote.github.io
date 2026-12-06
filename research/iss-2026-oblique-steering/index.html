@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Steering through a circular path in VR takes longer when the path is tilted away from a front-facing view. We predict how steering time changes with tilt using the shape of the path as seen by the user.">
+  <meta name="theme-color" content="#2d506f">
+  <meta property="og:title" content="Predicting steering time for tilted paths">
+  <meta property="og:description" content="Steering through a circular path in VR takes longer when the path is tilted away from a front-facing view. We predict how steering time changes with tilt using the shape of the path as seen by the user.">
+  <meta property="og:url" content="https://kyoote.github.io/portfolio/research/iss-2026-oblique-steering/">
+  <meta property="og:image" content="https://kyoote.github.io/portfolio/research/iss-2026-oblique-steering/assets/thumbnail.jpg">
+  <title>Predicting steering time for tilted paths | Koyo Motoe</title>
+  <link rel="canonical" href="https://kyoote.github.io/portfolio/research/iss-2026-oblique-steering/">
+  <link rel="alternate" hreflang="en" href="https://kyoote.github.io/portfolio/research/iss-2026-oblique-steering/">
+  <link rel="alternate" hreflang="ja" href="https://kyoote.github.io/portfolio/ja/research/iss-2026-oblique-steering/">
+  <link rel="stylesheet" href="../research.css">
+  <script src="../project.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <a href="../../#publications" data-file-href="../../index.html#publications">Koyo Motoe</a>
+      <nav aria-label="Language"><span aria-current="page">EN</span><a href="../../ja/research/iss-2026-oblique-steering/" data-file-href="../../ja/research/iss-2026-oblique-steering/index.html" lang="ja" hreflang="ja">JA</a></nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <header class="project-header">
+      <p class="venue">ACM ISS 2026 · Oral presentation <span class="publication-date">· Published <time datetime="2026-11-20">2026/11</time></span></p>
+      <p class="paper-title">Modeling Steering Times of Oblique 3D Paths</p>
+      <h1>Predicting steering time for tilted paths</h1>
+      <div class="project-carousel" data-carousel data-multiple><div class="carousel-viewport"><div class="carousel-track"><figure aria-hidden="false"><img src="./assets/steering-0-start.png" data-animation="./assets/steering-0.gif" data-end="./assets/steering-0-end.png" data-duration="2120" width="960" height="540" alt="Tracing a circular path tilted by 0 degrees in VR."></figure><figure aria-hidden="true"><img src="./assets/steering-20-start.png" data-animation="./assets/steering-20.gif" data-end="./assets/steering-20-end.png" data-duration="2120" width="960" height="540" alt="Tracing a circular path tilted by 20 degrees in VR."></figure><figure aria-hidden="true"><img src="./assets/steering-40-start.png" data-animation="./assets/steering-40.gif" data-end="./assets/steering-40-end.png" data-duration="2120" width="960" height="540" alt="Tracing a circular path tilted by 40 degrees in VR."></figure><figure aria-hidden="true"><img src="./assets/steering-60-start.png" data-animation="./assets/steering-60.gif" data-end="./assets/steering-60-end.png" data-duration="2750" width="960" height="540" alt="Tracing a circular path tilted by 60 degrees in VR."></figure><figure aria-hidden="true"><img src="./assets/steering-0-vs-60-start.png" data-animation="./assets/steering-0-vs-60.gif" data-end="./assets/steering-0-vs-60-end.png" data-duration="3000" width="960" height="540" alt="Side-by-side comparison of steering through 0- and 60-degree circular paths."></figure></div></div><button type="button" class="carousel-arrow" data-carousel-step="-1" aria-label="Previous angle" hidden><span aria-hidden="true">▽</span></button><button type="button" class="carousel-arrow" data-carousel-step="1" aria-label="Next angle" hidden><span aria-hidden="true">▽</span></button></div>
+      <p class="actions"><a class="primary" href="./assets/iss-2026-oblique-steering.pdf" type="application/pdf">Read the paper (PDF) ↗</a> <a href="https://doi.org/10.1145/3859328">Paper ↗</a></p>
+    </header>
+    <section aria-labelledby="overview">
+      <h2 id="overview">Overview</h2>
+      <p class="intro">Steering through a circular path in VR takes longer when the path is tilted away from a front-facing view.<br>We predict how steering time changes with tilt using the shape of the path as seen by the user.</p>
+    </section>
+    <section aria-labelledby="contribution">
+      <h2 id="contribution">What's new in this study</h2>
+      <p>We extend the steering law with the path’s apparent length and width as well as how sharply it appears to curve at different points.</p>
+      <p><strong>We provide a quantitative guide for where to place a VR interface and which viewpoints to support.</strong><br>In one simulated condition, predicted steering time rose steeply beyond roughly 50° from a front-facing view.<br>Designers can estimate steering time from expected user positions to set acceptable viewing angles or decide when to reposition the interface as users move.</p>
+      <figure class="simulation-figure">
+        <a href="./assets/predicted-steering-time.png"><img src="./assets/predicted-steering-time.png" width="2856" height="1950" alt="Predicted steering time by angle for nine path conditions. The top pink curve steepens beyond roughly 50 degrees." loading="lazy"></a>
+        <figcaption>The horizontal axis shows the angle from a front-facing view (φ), and the vertical axis shows predicted steering time. The pink curve, for a path length of 80 m (A) and a width of 5 m (W), steepens beyond roughly 50°. Angles above 60° are model predictions beyond the experimental range.<br>Figure 8 from the paper · <a href="./assets/predicted-steering-time.png">Enlarge figure ↗</a></figcaption>
+      </figure>
+    </section>
+    <section aria-labelledby="model">
+      <h2 id="model">How tilt changes the path’s appearance</h2>
+      <p>A circular path appears compressed when viewed at an angle, making parts of the path look narrower.<br>The proposed model accounts for those changes in the projected shape.</p>
+    </section>
+    <section aria-labelledby="results">
+      <h2 id="results">Experiment and results</h2>
+      <p>Twelve participants traced circular paths tilted at 0°, 20°, 40°, and 60° using a ray cast from a VR controller.<br>Steering times generally increased with tilt, and the error rate at 60° was significantly higher than at each of the other angles.<br>At 60°, participants also slowed in sections that appeared narrow from their viewpoint.</p>
+      <table aria-labelledby="results" aria-describedby="fit-note">
+        <thead><tr><th scope="col">Model</th><th scope="col">Adjusted R²</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Baseline steering law</th><td>0.9024</td></tr>
+          <tr><th scope="row"><strong>Model using apparent path length and width</strong> (proposed)</th><td class="proposed-fit">0.9637</td></tr>
+          <tr><th scope="row"><strong>Model also using local apparent curvature</strong> (proposed)</th><td class="proposed-fit"><strong>0.9910</strong></td></tr>
+        </tbody>
+      </table>
+      <p class="table-note" id="fit-note">Adjusted R² describes model fit to observed steering times while accounting for model complexity. Values closer to 1 indicate a better fit.</p>
+      <p>The model that accounts for apparent curvature also gave the best predictions among the five models in cross-validation, with an R² of 0.9872 when holding out one of the 36 task conditions at a time.</p>
+    </section>
+    <section aria-labelledby="publication">
+      <h2 id="publication">Publication</h2>
+      <p><strong>Koyo Motoe</strong>, Taiyu Homma, Nobuhito Kasahara, Shota Yamanaka, Wolfgang Stuerzlinger, and Homei Miyashita. Modeling Steering Times of Oblique 3D Paths. <cite>Proceedings of the ACM on Human-Computer Interaction</cite>, Vol. 10, No. 8, Article ISS016, pp. 1–21, 2026.</p>
+      <p><a href="https://doi.org/10.1145/3859328">DOI 10.1145/3859328</a></p>
+      <p><strong class="proposed-fit">Best Paper Honorable Mention</strong> · <a href="https://www.miyashita.com/news/iss2026">Award report ↗</a></p>
+    </section>
+    <section class="pdf-preview" aria-labelledby="paper-pdf">
+      <h2 id="paper-pdf">Paper PDF</h2>
+      <p><a href="./assets/iss-2026-oblique-steering.pdf" type="application/pdf">Open the PDF separately ↗</a></p>
+      <iframe src="./assets/iss-2026-oblique-steering.pdf" title="Paper PDF" loading="lazy"></iframe>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap"><a href="../../#publications" data-file-href="../../index.html#publications">← Back</a><span>Koyo Motoe</span></div>
+  </footer>
+</body>
+</html>
