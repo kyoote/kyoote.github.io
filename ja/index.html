@@ -14,10 +14,8 @@
     :root{--ink:#17191b;--muted:#596065;--line:#d8dbdc;--paper:#fcfcfc;--link:#234f78;--award:#9e3039;--site-blue:#2d506f}
     *{box-sizing:border-box}
     html{--header-min-height:72px;scroll-behavior:smooth;scroll-padding-top:calc(var(--header-height,var(--header-min-height)) + 8px)}
-    html[data-text-size="small"]{font-size:90%}
-    html[data-text-size="slightly-small"]{font-size:95%}
-    html[data-text-size="slightly-large"]{font-size:110%}
-    html[data-text-size="large"]{font-size:120%}
+    html{--text-min:min(90%,var(--fitted-text-size,1.65vw));--text-max:120%}
+    html[data-text-size]{font-size:calc(var(--text-min) + (var(--text-max) - var(--text-min)) * var(--text-progress))}
     body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,"Helvetica Neue","Noto Sans JP",sans-serif;line-height:1.65}
     a{color:var(--link);text-underline-offset:4px}
     a:hover{text-decoration:underline}
@@ -120,18 +118,19 @@
       .contact-grid{grid-template-columns:1fr;gap:20px}
       .footer-content{grid-template-columns:1fr;gap:16px}
     }
+    @media(max-width:800px){
+      :is(.award-entry,.news-row,#experience .entry){grid-template-columns:minmax(0,1fr);gap:2px}
+    }
     @media(max-width:480px){
       .text-size{order:1;width:100%;margin-inline-start:0}
       .text-size input{flex:1}
       .lang{margin-inline-start:auto}
-      html[lang="ja"][data-text-size="small"] #experience .entry{grid-template-columns:minmax(0,1fr);gap:2px}
-      html[lang="ja"][data-text-size="small"] #experience .graduate-program{font-size:min(2.25vw,.83rem)}
     }
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
   </style>
 </head>
 <body>
-  <header class="top"><div class="wrap"><a class="brand" href="#top">Koyo Motoe</a><label class="text-size"><span>文字サイズ</span><input id="text-size" type="range" min="0" max="4" step="1" value="2" aria-valuetext="100%"></label><div class="lang" aria-label="表示言語"><a href="../" data-file-href="../index.html" lang="en" hreflang="en" aria-label="English">EN</a><a href="./" data-file-href="./index.html" lang="ja" hreflang="ja" aria-current="page">JA</a></div></div></header>
+  <header class="top"><div class="wrap"><a class="brand" href="#top">Koyo Motoe</a><label class="text-size"><span>文字サイズ</span><input id="text-size" type="range" min="1" max="5" step="1" value="3"></label><div class="lang" aria-label="表示言語"><a href="../" data-file-href="../index.html" lang="en" hreflang="en" aria-label="English">EN</a><a href="./" data-file-href="./index.html" lang="ja" hreflang="ja" aria-current="page">JA</a></div></div></header>
   <main id="top">
     <div class="wrap hero"><div><h1><span data-lang="en">Koyo Motoe</span><span data-lang="ja">元永航陽</span></h1></div><div><p class="sublead" data-lang="en"><span class="affiliation-line" data-master-years="Second-year master’s student">First-year master’s student</span><span class="affiliation-line"><span class="affiliation-part">Frontier Media Science Program,</span> <span class="affiliation-part"><span class="phrase">Graduate School of</span> <span class="phrase">Advanced Mathematical Sciences,</span></span> <span class="affiliation-part">Meiji University</span></span><span class="affiliation-line">Research Intern at LY Corporation</span></p><p class="sublead" data-lang="ja"><span class="affiliation-line"><span class="affiliation-part">明治大学大学院</span> <span class="affiliation-part">先端数理科学研究科</span></span><span class="affiliation-line">先端メディアサイエンス専攻・<span data-master-years="修士2年">修士1年</span></span><span class="affiliation-line">LINEヤフー研究所・研究インターン</span></p><div class="hero-links"><a class="pill primary" href="#contact" data-lang="en">Profiles &amp; Contact ↓</a><a class="pill primary" href="#contact" data-lang="ja">プロフィール・連絡先 ↓</a></div></div></div>
     <div class="wrap"><div class="research-intro"><div data-lang="en"><p><strong>Research areas</strong> · Understanding People · Human–Computer Interaction · Human Performance Modeling</p><p>I study how people anticipate what lies ahead and adjust their speed.<br>I extend the steering law with preview-based models that predict both movement speed and movement time.</p></div><div data-lang="ja"><p><strong>研究分野</strong>　人間の理解・ヒューマンコンピュータインタラクション（HCI）・パフォーマンスモデリング</p><p>人が操作中に何を見越し、どう速度を調整するのかを研究しています。<br>進行方向の先読み（プレビュー）をステアリング則に取り入れ、操作速度と操作時間を予測する数理モデルを作っています。</p></div></div></div>
@@ -200,7 +199,7 @@
       </ol>
     </section>
     </div></section>
-    <section class="content" id="experience"><div class="wrap"><div class="section-head"><h2 data-lang="en">Experience</h2><h2 data-lang="ja">学歴・経歴</h2></div><div><div class="entry"><span class="entry-date"><time datetime="2026-05">2026/05</time> – <span data-lang="en">Present</span><span data-lang="ja">現在</span></span><div><h3 data-lang="en">Research Intern · <span class="phrase">LY Corporation Research</span></h3><h3 data-lang="ja">LINEヤフー研究所 · 研究インターン</h3></div></div><div class="entry"><span class="entry-date"><time datetime="2026-04">2026/04</time> – <span data-lang="en">Present</span><span data-lang="ja">現在</span></span><div><h3 data-lang="en">Meiji University, <span class="phrase">Graduate School of</span> <span class="phrase">Advanced Mathematical Sciences</span>, Master's Program in <span class="phrase">Frontier Media Science</span></h3><h3 class="graduate-program" data-lang="ja">明治大学大学院 先端数理科学研究科 先端メディアサイエンス専攻 修士課程</h3><p data-lang="en"><strong>Expected completion: <time datetime="2028-03">2028/03</time></strong> · <span class="lab-history"><span><span data-master-years="M1, M2">M1 onward</span> · Miyashita Lab</span></span></p><p data-lang="ja"><strong><time datetime="2028-03">2028/03</time> 修了予定</strong> · <span class="lab-history"><span><span data-master-years="M1, M2">M1〜</span> 宮下研究室</span></span></p></div></div><div class="entry"><span class="entry-date"><time datetime="2022-04">2022/04</time> – <time datetime="2026-03">2026/03</time></span><div><h3 data-lang="en">Meiji University, <span class="phrase">School of Interdisciplinary</span> <span class="phrase">Mathematical Sciences</span>, Department of <span class="phrase">Frontier Media Science</span></h3><h3 data-lang="ja">明治大学 総合数理学部 先端メディアサイエンス学科</h3><p data-lang="en"><strong>Graduated in <time datetime="2026-03">2026/03</time></strong> · <span class="lab-history"><span>B1 · Nakamura Lab</span><span>B2 · Watanabe Lab</span><span>B3, B4 · Miyashita Lab</span></span></p><p data-lang="ja"><strong><time datetime="2026-03">2026/03</time> 卒業</strong> · <span class="lab-history"><span>B1 中村研究室</span><span>B2 渡邊研究室</span><span>B3, B4 宮下研究室</span></span></p></div></div></div></div></section>
+    <section class="content" id="experience"><div class="wrap"><div class="section-head"><h2 data-lang="en">Experience</h2><h2 data-lang="ja">学歴・経歴</h2></div><div><div class="entry"><span class="entry-date"><time datetime="2026-05">2026/05</time> – <span data-lang="en">Present</span><span data-lang="ja">現在</span></span><div><h3 data-lang="en">Research Intern · <span class="phrase">LY Corporation Research</span></h3><h3 data-lang="ja">LINEヤフー研究所 · 研究インターン</h3></div></div><div class="entry"><span class="entry-date"><time datetime="2026-04">2026/04</time> – <span data-lang="en">Present</span><span data-lang="ja">現在</span></span><div><h3 data-lang="en">Meiji University, <span class="phrase">Graduate School of</span> <span class="phrase">Advanced Mathematical Sciences</span>, Master's Program in <span class="phrase">Frontier Media Science</span></h3><h3 data-lang="ja">明治大学大学院 先端数理科学研究科 先端メディアサイエンス専攻 修士課程</h3><p data-lang="en"><strong>Expected completion: <time datetime="2028-03">2028/03</time></strong> · <span class="lab-history"><span><span data-master-years="M1, M2">M1 onward</span> · Miyashita Lab</span></span></p><p data-lang="ja"><strong><time datetime="2028-03">2028/03</time> 修了予定</strong> · <span class="lab-history"><span><span data-master-years="M1, M2">M1〜</span> 宮下研究室</span></span></p></div></div><div class="entry"><span class="entry-date"><time datetime="2022-04">2022/04</time> – <time datetime="2026-03">2026/03</time></span><div><h3 data-lang="en">Meiji University, <span class="phrase">School of Interdisciplinary</span> <span class="phrase">Mathematical Sciences</span>, Department of <span class="phrase">Frontier Media Science</span></h3><h3 data-lang="ja">明治大学 総合数理学部 先端メディアサイエンス学科</h3><p data-lang="en"><strong>Graduated in <time datetime="2026-03">2026/03</time></strong> · <span class="lab-history"><span>B1 · Nakamura Lab</span><span>B2 · Watanabe Lab</span><span>B3, B4 · Miyashita Lab</span></span></p><p data-lang="ja"><strong><time datetime="2026-03">2026/03</time> 卒業</strong> · <span class="lab-history"><span>B1 中村研究室</span><span>B2 渡邊研究室</span><span>B3, B4 宮下研究室</span></span></p></div></div></div></div></section>
   </main>
   <footer class="site-footer">
     <div class="wrap">
@@ -223,15 +222,13 @@
   <script>
     const textSize = document.querySelector('#text-size');
     const sizes = ['small', 'slightly-small', 'standard', 'slightly-large', 'large'];
-    const sizeLabels = ['90%', '95%', '100%', '110%', '120%'];
     try {
       const savedSize = localStorage.getItem('portfolio:text-size');
-      if (sizes.includes(savedSize)) textSize.value = sizes.indexOf(savedSize);
+      if (sizes.includes(savedSize)) textSize.value = sizes.indexOf(savedSize) + 1;
     } catch {}
     function applyTextSize() {
-      const level = Number(textSize.value);
-      document.documentElement.dataset.textSize = sizes[level];
-      textSize.setAttribute('aria-valuetext', sizeLabels[level]);
+      document.documentElement.dataset.textSize = sizes[Number(textSize.value) - 1];
+      document.documentElement.style.setProperty('--text-progress', (Number(textSize.value) - 1) / (sizes.length - 1));
     }
     applyTextSize();
     textSize.addEventListener('input', () => {
@@ -265,6 +262,27 @@
       });
     }
     document.querySelector('#year').textContent=new Date().getFullYear();
+    const language = document.documentElement.lang;
+    const fitTarget = document.querySelector('.award-entry p[data-lang="' + language + '"]');
+    const layout = fitTarget.closest('.wrap');
+    let fittedWidth;
+    function fitMinimumTextSize() {
+      const width = layout.clientWidth;
+      if (!width || width === fittedWidth) return;
+      fittedWidth = width;
+      const rootSize = parseFloat(getComputedStyle(document.documentElement).fontSize);
+      const range = document.createRange();
+      fitTarget.style.whiteSpace = 'nowrap';
+      range.selectNodeContents(fitTarget);
+      const textWidth = range.getBoundingClientRect().width;
+      fitTarget.style.removeProperty('white-space');
+      if (textWidth) {
+        const limit = rootSize * (fitTarget.clientWidth - 2) / textWidth;
+        document.documentElement.style.setProperty('--fitted-text-size', limit.toFixed(2) + 'px');
+      }
+    }
+    fitMinimumTextSize();
+    new ResizeObserver(fitMinimumTextSize).observe(layout);
   </script>
 </body>
 </html>
