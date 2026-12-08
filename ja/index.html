@@ -22,7 +22,7 @@
     a{color:var(--link);text-underline-offset:4px}
     a:hover{text-decoration:underline}
     button{font:inherit}
-    .wrap{width:min(1120px,calc(100% - 64px));margin:auto}
+    .wrap{width:min(1120px,calc(100% - clamp(36px,8.4vw,64px)));margin:auto}
     .top{position:sticky;top:0;z-index:1;background:var(--site-blue);color:#fff}
     .top a{color:inherit}
     .top .wrap{min-height:var(--header-min-height);display:flex;align-items:center;justify-content:space-between;gap:28px}
@@ -110,7 +110,6 @@
     html[lang="ja"] [data-lang="en"]{display:none}
     @media(max-width:760px){
       .news-row,.entry{grid-template-columns:clamp(105px, 36%, 155px) minmax(0,1fr);gap:8px}
-      .wrap{width:min(100% - 36px,560px)}
       html{--header-min-height:62px}
       .top .wrap{flex-wrap:wrap;justify-content:space-between;gap:4px 12px;padding-block:6px}
       .hero{padding:32px 0 20px}
@@ -125,6 +124,8 @@
       .text-size{order:1;width:100%;margin-inline-start:0}
       .text-size input{flex:1}
       .lang{margin-inline-start:auto}
+      html[lang="ja"][data-text-size="small"] #experience .entry{grid-template-columns:minmax(0,1fr);gap:2px}
+      html[lang="ja"][data-text-size="small"] #experience .graduate-program{font-size:min(2.25vw,.83rem)}
     }
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
   </style>
@@ -199,7 +200,7 @@
       </ol>
     </section>
     </div></section>
-    <section class="content" id="experience"><div class="wrap"><div class="section-head"><h2 data-lang="en">Experience</h2><h2 data-lang="ja">学歴・経歴</h2></div><div><div class="entry"><span class="entry-date"><time datetime="2026-05">2026/05</time> – <span data-lang="en">Present</span><span data-lang="ja">現在</span></span><div><h3 data-lang="en">Research Intern · <span class="phrase">LY Corporation Research</span></h3><h3 data-lang="ja">LINEヤフー研究所 · 研究インターン</h3></div></div><div class="entry"><span class="entry-date"><time datetime="2026-04">2026/04</time> – <span data-lang="en">Present</span><span data-lang="ja">現在</span></span><div><h3 data-lang="en">Meiji University, <span class="phrase">Graduate School of</span> <span class="phrase">Advanced Mathematical Sciences</span>, Master's Program in <span class="phrase">Frontier Media Science</span></h3><h3 data-lang="ja">明治大学大学院 先端数理科学研究科 先端メディアサイエンス専攻 修士課程</h3><p data-lang="en"><strong>Expected completion: <time datetime="2028-03">2028/03</time></strong> · <span class="lab-history"><span><span data-master-years="M1, M2">M1 onward</span> · Miyashita Lab</span></span></p><p data-lang="ja"><strong><time datetime="2028-03">2028/03</time> 修了予定</strong> · <span class="lab-history"><span><span data-master-years="M1, M2">M1〜</span> 宮下研究室</span></span></p></div></div><div class="entry"><span class="entry-date"><time datetime="2022-04">2022/04</time> – <time datetime="2026-03">2026/03</time></span><div><h3 data-lang="en">Meiji University, <span class="phrase">School of Interdisciplinary</span> <span class="phrase">Mathematical Sciences</span>, Department of <span class="phrase">Frontier Media Science</span></h3><h3 data-lang="ja">明治大学 総合数理学部 先端メディアサイエンス学科</h3><p data-lang="en"><strong>Graduated in <time datetime="2026-03">2026/03</time></strong> · <span class="lab-history"><span>B1 · Nakamura Lab</span><span>B2 · Watanabe Lab</span><span>B3, B4 · Miyashita Lab</span></span></p><p data-lang="ja"><strong><time datetime="2026-03">2026/03</time> 卒業</strong> · <span class="lab-history"><span>B1 中村研究室</span><span>B2 渡邊研究室</span><span>B3, B4 宮下研究室</span></span></p></div></div></div></div></section>
+    <section class="content" id="experience"><div class="wrap"><div class="section-head"><h2 data-lang="en">Experience</h2><h2 data-lang="ja">学歴・経歴</h2></div><div><div class="entry"><span class="entry-date"><time datetime="2026-05">2026/05</time> – <span data-lang="en">Present</span><span data-lang="ja">現在</span></span><div><h3 data-lang="en">Research Intern · <span class="phrase">LY Corporation Research</span></h3><h3 data-lang="ja">LINEヤフー研究所 · 研究インターン</h3></div></div><div class="entry"><span class="entry-date"><time datetime="2026-04">2026/04</time> – <span data-lang="en">Present</span><span data-lang="ja">現在</span></span><div><h3 data-lang="en">Meiji University, <span class="phrase">Graduate School of</span> <span class="phrase">Advanced Mathematical Sciences</span>, Master's Program in <span class="phrase">Frontier Media Science</span></h3><h3 class="graduate-program" data-lang="ja">明治大学大学院 先端数理科学研究科 先端メディアサイエンス専攻 修士課程</h3><p data-lang="en"><strong>Expected completion: <time datetime="2028-03">2028/03</time></strong> · <span class="lab-history"><span><span data-master-years="M1, M2">M1 onward</span> · Miyashita Lab</span></span></p><p data-lang="ja"><strong><time datetime="2028-03">2028/03</time> 修了予定</strong> · <span class="lab-history"><span><span data-master-years="M1, M2">M1〜</span> 宮下研究室</span></span></p></div></div><div class="entry"><span class="entry-date"><time datetime="2022-04">2022/04</time> – <time datetime="2026-03">2026/03</time></span><div><h3 data-lang="en">Meiji University, <span class="phrase">School of Interdisciplinary</span> <span class="phrase">Mathematical Sciences</span>, Department of <span class="phrase">Frontier Media Science</span></h3><h3 data-lang="ja">明治大学 総合数理学部 先端メディアサイエンス学科</h3><p data-lang="en"><strong>Graduated in <time datetime="2026-03">2026/03</time></strong> · <span class="lab-history"><span>B1 · Nakamura Lab</span><span>B2 · Watanabe Lab</span><span>B3, B4 · Miyashita Lab</span></span></p><p data-lang="ja"><strong><time datetime="2026-03">2026/03</time> 卒業</strong> · <span class="lab-history"><span>B1 中村研究室</span><span>B2 渡邊研究室</span><span>B3, B4 宮下研究室</span></span></p></div></div></div></div></section>
   </main>
   <footer class="site-footer">
     <div class="wrap">
