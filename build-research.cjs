@@ -9,7 +9,7 @@ if (!slug || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) {
 const projectDir = path.join(root, 'research', slug);
 const project = JSON.parse(fs.readFileSync(path.join(projectDir, 'project.json'), 'utf8'));
 const template = fs.readFileSync(path.join(root, 'research', 'project-template.html.in'), 'utf8');
-const site = 'https://kyoote.github.io/portfolio/';
+const site = 'https://kyoote.github.io/';
 const route = 'research/' + slug + '/';
 const assetDirectory = project.assetDirectory ? project.assetDirectory + '/' : '';
 const escape = value => String(value).replace(/[&<>"']/g, char => ({
