@@ -14,12 +14,16 @@
   <link rel="alternate" hreflang="en" href="{{enUrl}}">
   <link rel="alternate" hreflang="ja" href="{{jaUrl}}">
   <link rel="stylesheet" href="{{shared}}research.css">
+  <link rel="stylesheet" href="{{shared}}text-size.css">
+  <meta name="text-size-reference" content="{{textSizeReference}}">
+  <script src="{{shared}}text-size.js" defer></script>
   <script src="{{shared}}project.js" defer></script>
 </head>
 <body>
   <header class="top">
     <div class="wrap">
       <a href="../../#publications" data-file-href="../../index.html#publications">Koyo Motoe</a>
+      {{textSizeControl}}
       <nav aria-label="{{languageLabel}}">{{languageLinks}}</nav>
     </div>
   </header>

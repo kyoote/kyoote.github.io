@@ -9,6 +9,7 @@ a:focus-visible{outline:2px solid currentColor;outline-offset:4px}
 .top a,footer a{color:inherit}
 .top .wrap,footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px;font-size:.88rem}
 .top nav{display:flex;gap:12px;white-space:nowrap}
+@media(max-width:480px){.top .wrap{gap:8px;padding-block:6px}}
 .top [aria-current]{font-weight:700;text-decoration:underline;text-underline-offset:.2em}
 .project-header{padding:clamp(28px,6vw,60px) 0 28px}
 .venue{color:var(--link);font-weight:700;font-size:.88rem;margin:0 0 6px}
@@ -57,3 +58,4 @@ footer .wrap{padding-block:12px}
 .pdf-preview iframe{display:block;width:min(100%,800px);height:clamp(320px,52vh,520px);border:1px solid var(--line)}
 @media(max-width:760px){.wrap{width:min(calc(100% - 36px),560px)}}
 @media(max-width:420px){th,td{padding-inline:7px}}
+@media(max-width:300px){main{overflow-wrap:anywhere}}

@@ -9,6 +9,9 @@ if (!slug || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) {
 const projectDir = path.join(root, 'research', slug);
 const project = JSON.parse(fs.readFileSync(path.join(projectDir, 'project.json'), 'utf8'));
 const template = fs.readFileSync(path.join(root, 'research', 'project-template.html.in'), 'utf8');
+const homepage = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+const textSizeControl = homepage.match(/<div class="text-size">.*?<\/div>/)[0];
+const award = homepage.match(/<div class="entry award-entry">([\s\S]*?)<\/div>/)[1];
 const site = 'https://kyoote.github.io/';
 const route = 'research/' + slug + '/';
 const assetDirectory = project.assetDirectory ? project.assetDirectory + '/' : '';
@@ -28,6 +31,8 @@ for (const lang of ['en', 'ja']) {
   const thumbnail = project.thumbnail && escape(site + route + assetDirectory + project.thumbnail);
   const output = {
     lang, canonical, shared, enUrl: site + route, jaUrl: site + 'ja/' + route,
+    textSizeControl: ja ? textSizeControl.replace('>Text size<', '>文字サイズ<') : textSizeControl,
+    textSizeReference: escape(award.match(new RegExp('<p data-lang="' + lang + '">([^<]+)</p>'))[1]),
     title: escape(content.title), description: escape(content.description),
     name: ja ? '元永航陽' : 'Koyo Motoe',
     back: ja ? '← 戻る' : '← Back',

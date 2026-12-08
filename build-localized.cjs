@@ -10,6 +10,8 @@ const replacements = [
   ['<link rel="canonical" href="https://kyoote.github.io/">', '<link rel="canonical" href="https://kyoote.github.io/ja/">'],
   ['<div class="lang" aria-label="Language"><a href="./" data-file-href="./index.html" lang="en" hreflang="en" aria-current="page">EN</a><a href="ja/" data-file-href="ja/index.html" lang="ja" hreflang="ja" aria-label="日本語">JA</a></div>', '<div class="lang" aria-label="表示言語"><a href="../" data-file-href="../index.html" lang="en" hreflang="en" aria-label="English">EN</a><a href="./" data-file-href="./index.html" lang="ja" hreflang="ja" aria-current="page">JA</a></div>'],
   ['<span>Text size</span>', '<span>文字サイズ</span>'],
+  ['href="research/text-size.css"', 'href="../research/text-size.css"'],
+  ['src="research/text-size.js"', 'src="../research/text-size.js"'],
 ];
 
 let japanese = source;
