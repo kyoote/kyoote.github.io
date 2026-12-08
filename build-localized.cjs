@@ -9,7 +9,7 @@ const replacements = [
   ['<meta name="description" content="Koyo Motoe, a graduate student at Meiji University researching human–computer interaction and human performance modeling.">', '<meta name="description" content="元永航陽の研究ポートフォリオ。明治大学大学院でヒューマンコンピュータインタラクションとパフォーマンスモデリングを研究しています。">'],
   ['<link rel="canonical" href="https://kyoote.github.io/">', '<link rel="canonical" href="https://kyoote.github.io/ja/">'],
   ['<div class="lang" aria-label="Language"><a href="./" data-file-href="./index.html" lang="en" hreflang="en" aria-current="page">EN</a><a href="ja/" data-file-href="ja/index.html" lang="ja" hreflang="ja" aria-label="日本語">JA</a></div>', '<div class="lang" aria-label="表示言語"><a href="../" data-file-href="../index.html" lang="en" hreflang="en" aria-label="English">EN</a><a href="./" data-file-href="./index.html" lang="ja" hreflang="ja" aria-current="page">JA</a></div>'],
-  ['aria-label="Main navigation"', 'aria-label="メインナビゲーション"'],
+  ['<span>Text size</span>', '<span>文字サイズ</span>'],
 ];
 
 let japanese = source;
